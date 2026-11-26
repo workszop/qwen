@@ -249,8 +249,13 @@
     .edu-logo { width: 64px; height: 64px; display: block; margin-right: -6px; flex-shrink: 0; }
     .edu-wordmark { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -.02em; color: var(--ink); flex-shrink: 0; }
     .edu-app-title { margin: 0 0 0 14px; padding-left: 14px; border-left: 1px solid var(--line-2, #d9d3c7);
-      font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -.01em; line-height: 1.2;
+      font-family: var(--font-display); font-weight: 600; font-size: 38px; letter-spacing: -.02em; line-height: 1.1;
       color: var(--ink-2, #4a4540); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+    /* Step the title down where 38px would be truncated (checked in PL and EN) */
+    @media (min-width: 641px) and (max-width: 1679px) { .edu-app-title { font-size: 30px; } }
+    @media (min-width: 641px) and (max-width: 1543px) { .edu-app-title { font-size: 24px; } }
+    @media (min-width: 641px) and (max-width: 1439px) { .edu-app-title { font-size: 19px; letter-spacing: -.01em; line-height: 1.2; } }
+    @media (min-width: 752px) and (max-width: 768px) { .edu-app-title { font-size: 24px; letter-spacing: -.02em; line-height: 1.1; } }
     @media (max-width: 640px) { .edu-app-title { font-size: 15px; margin-left: 10px; padding-left: 10px; } }
     /* Phones and narrow desktops (inline nav): logo, nav/Menu and PL/EN already fill the row, so the bar title is visually hidden (kept for screen readers); the lead still names the app. */
     @media (max-width: 500px), (min-width: 769px) and (max-width: 880px) { .edu-app-title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); } }
