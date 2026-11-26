@@ -246,22 +246,27 @@
        ============================================================ */
     .edu-header { position: sticky; top: 0; z-index: 50; width: 100%; background: var(--paper); border-bottom: 1px solid var(--line-2); }
     .edu-header-inner { width: 100%; padding: 8px var(--gutter); display: flex; align-items: center; gap: 12px; }
-    .edu-logo { width: 64px; height: 64px; display: block; margin-right: -6px; }
-    .edu-wordmark { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -.02em; color: var(--ink); }
+    .edu-logo { width: 64px; height: 64px; display: block; margin-right: -6px; flex-shrink: 0; }
+    .edu-wordmark { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -.02em; color: var(--ink); flex-shrink: 0; }
+    .edu-app-title { margin: 0 0 0 14px; padding-left: 14px; border-left: 1px solid var(--line-2, #d9d3c7);
+      font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -.01em; line-height: 1.2;
+      color: var(--ink-2, #4a4540); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+    @media (max-width: 640px) { .edu-app-title { font-size: 15px; margin-left: 10px; padding-left: 10px; } }
+    /* Phones and narrow desktops (inline nav): logo, nav/Menu and PL/EN already fill the row, so the bar title is visually hidden (kept for screen readers); the lead still names the app. */
+    @media (max-width: 500px), (min-width: 769px) and (max-width: 880px) { .edu-app-title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); } }
     .nav { display: flex; gap: 4px; margin-left: 18px; }
     .btn-ghost.nav-toggle { display: none; margin-left: auto; }
     .nav-btn { border: none; background: transparent; color: var(--ink-2); font-family: var(--font-sans); font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: var(--r-pill); display: inline-flex; align-items: center; gap: 8px; transition: background-color .15s ease; }
     .nav-btn:hover { background: var(--paper-2); color: var(--ink); }
     .nav-btn.active { background: var(--yellow); color: var(--yellow-ink); }
-    .edu-seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--paper-2); border-radius: var(--r-pill); margin-left: auto; }
+    .edu-seg { flex-shrink: 0; display: inline-flex; gap: 2px; padding: 3px; background: var(--paper-2); border-radius: var(--r-pill); margin-left: auto; }
     .edu-seg button { border: none; background: transparent; padding: 7px 14px; border-radius: var(--r-pill); font-family: var(--font-sans); font-weight: 600; font-size: 14px; color: var(--ink-2); }
     .edu-seg button.active { background: var(--yellow); color: var(--yellow-ink); }
 
     /* ============================================================
        Page header
        ============================================================ */
-    .page-head { padding: 40px 0 28px; text-align: left; border-bottom: 1px solid var(--line-2); margin-bottom: 26px; }
-    .app-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.3rem, 5vw, 3.3rem); letter-spacing: -.025em; line-height: 1.05; color: var(--ink); margin: 0 0 14px; }
+    .page-head { padding: 28px 0 26px; text-align: left; border-bottom: 1px solid var(--line-2); margin-bottom: 26px; }
     .edu-lead { font-size: 1.15rem; line-height: 1.6; color: var(--ink-2); margin: 0; }
 
     /* ============================================================
@@ -427,7 +432,8 @@
       .nav { display: none; order: 3; width: 100%; flex-direction: column; gap: 2px; margin: 4px 0 6px; padding: 6px; background: var(--paper-2); border-radius: var(--r-md); }
       body[data-menu="1"] .nav { display: flex; }
       .nav-btn { font-size: 15px; padding: 11px 14px; justify-content: flex-start; width: 100%; }
-      .page-head { padding: 24px 0 22px; }
+      .page-head { padding: 18px 0 20px; }
+      .edu-app-title { flex: 1 1 0; }
       .tiles { grid-template-columns: 1fr; }
       table { min-width: 560px; }
       .msg { max-width: 94%; }
@@ -441,6 +447,7 @@
     <div class="edu-header-inner">
       <img class="edu-logo" alt="edulab" src="edulab-mark-ink.png">
       <span class="edu-wordmark">edulab</span>
+      <h1 class="edu-app-title" data-i18n="title">Mały model w przeglądarce</h1>
       <nav class="nav" id="mainNav" aria-label="Menu">
         <button type="button" class="nav-btn" data-open="dlgExp"><i data-lucide="flask-conical" class="ic" aria-hidden="true"></i><span data-i18n="navExp"></span></button>
         <button type="button" class="nav-btn" data-open="dlgSettings"><i data-lucide="sliders" class="ic" aria-hidden="true"></i><span data-i18n="navSettings"></span></button>
@@ -456,7 +463,6 @@
 
   <main>
     <header class="page-head">
-      <h1 class="app-title" data-i18n="title"></h1>
       <p class="edu-lead" data-i18n="lead"></p>
     </header>
 
@@ -682,7 +688,7 @@
 
     const T = {
       pl: {
-        title: "Mały model językowy w Twojej przeglądarce",
+        title: "Mały model w przeglądarce",
         lead: "Qwen3.5 0.8B albo LFM3 1.7B działa lokalnie na Twojej karcie graficznej – bez serwera i bez API. To samo pytanie, dwa zestawy ustawień, dwie odpowiedzi obok siebie.",
         navExp: "Eksperymenty", navSettings: "Ustawienia", navGloss: "Słownik", menu: "Menu",
         stateIdle: "nie załadowany", stateLoading: "pobieranie", stateCompiling: "kompilacja", stateReady: "gotowy", stateError: "błąd",
@@ -721,7 +727,7 @@
         liveLoaded: "Model załadowany. Możesz pisać.", liveDone: "Odpowiedź gotowa.",
       },
       en: {
-        title: "A small language model in your browser",
+        title: "A small model in the browser",
         lead: "Qwen3.5 0.8B or LFM3 1.7B runs locally on your graphics card – no server, no API. Same question, two sets of settings, two answers side by side.",
         navExp: "Experiments", navSettings: "Settings", navGloss: "Glossary", menu: "Menu",
         stateIdle: "not loaded", stateLoading: "downloading", stateCompiling: "compiling", stateReady: "ready", stateError: "error",
